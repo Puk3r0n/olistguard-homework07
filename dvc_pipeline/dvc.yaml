@@ -1,0 +1,13 @@
+stages:
+  preprocess:
+    cmd: python prepare.py
+    deps:
+      - prepare.py
+      - raw/olist.zip
+    params:
+      - split.random_seed
+      - split.test_cutoff_date
+    outs:
+      - data/train_fraud.parquet
+      - data/test_fraud.parquet
+      - data/customer_features.parquet
